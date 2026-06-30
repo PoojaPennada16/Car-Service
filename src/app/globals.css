@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #eef0ff;
   --foreground: #171717;
 }
 
@@ -12,15 +12,63 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark mode variables stay */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0f172a;
     --foreground: #ededed;
   }
 }
 
+/* Keep full height */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100%;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* IMPORTANT:
+   Do NOT let body background control your dashboard UI.
+   Keep body neutral and let AppShell / page wrappers control actual UI bg. */
+body {
+  color: var(--foreground);
+}
+
+/* Hide sidebar scrollbar but allow scroll */
+.sidebar-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.dashboard-title {
+  line-height: 1;
+}
+
+.gradient-heading {
+  background: linear-gradient(to right, #5563f0, #2aa8df);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard-card-label {
+  letter-spacing: 0.04em;
+  white-space: pre-line;
+}
+
+/* Hide scrollbar but keep scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
